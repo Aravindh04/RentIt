@@ -57,4 +57,14 @@ public with sharing class InvoiceTriggerSelector {
 
         return invoicesWithCreditPayment;
     }
+
+    public static List<Invoice__c> selectInvoicesWithOverdueUnpaidPayments(Set<Id> tenancyIds) {
+        return new List<Invoice__c>([
+            SELECT Id
+            FROM Invoice__c
+            WHERE Status__c IN ('Overdue', 'Unpaid')
+            AND Tenancy__c IN :tenancyIds
+        ]);
+    }
+
 }

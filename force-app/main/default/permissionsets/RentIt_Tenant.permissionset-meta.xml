@@ -7,7 +7,7 @@
         <apexClass>RentItPortalController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
-    <description>Experience Cloud permission set for tenants. Grants read access to their own Tenancy, Room, Property, Notices, and Invoices. Allows creating Payment records for approval submission. Assign to Customer Community users.</description>
+    <!--description>Experience Cloud permission set for tenants. Grants read access to their own Tenancy, Room, Property, Notices, and Invoices. Allows creating Payment records for approval submission. Assign to Customer Community users.</description-->
 
     <!-- ── Account fields ─────────────────────────────────────── -->
     <fieldPermissions>

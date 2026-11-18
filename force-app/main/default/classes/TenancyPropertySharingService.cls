@@ -23,28 +23,8 @@ public without sharing class TenancyPropertySharingService {
         description='Grants read access to each Tenancy Property for the User linked to the Tenant Contact.'
     )
     public static void sharePropertiesWithTenants(List<SharingRequest> requests) {
-        if (requests == null || requests.isEmpty()) {
-            return;
-        }
-
-        Set<Id> tenancyIds = new Set<Id>();
-        for (SharingRequest request : requests) {
-            if (request != null && request.tenancyId != null) {
-                tenancyIds.add(request.tenancyId);
-            }
-        }
-        if (tenancyIds.isEmpty()) {
-            return;
-        }
-
-        Map<Id, Tenancy__c> tenancyById = new Map<Id, Tenancy__c>([
-            SELECT Id, Property__c, Tenant__c
-            FROM Tenancy__c
-            WHERE Id IN :tenancyIds
-            AND Property__c != null
-            AND Tenant__c != null
-        ]);
-        if (tenancyById.isEmpty()) {
+        Map<Id, Tenancy__c> tenancyById = getTenancies(requests);
+        if (null == tenancyById || tenancyById.isEmpty()) {
             return;
         }
 
@@ -115,4 +95,51 @@ public without sharing class TenancyPropertySharingService {
     private static String buildShareKey(Id propertyId, Id userId) {
         return String.valueOf(propertyId) + ':' + String.valueOf(userId);
     }
+
+    private static Map<Id, Tenancy__c> getTenancies(List<SharingRequest> requests) {
+        if (requests == null || requests.isEmpty()) {
+            return null;
+        }
+
+        Set<Id> tenancyIds = new Set<Id>();
+        for (SharingRequest request : requests) {
+            if (request != null && request.tenancyId != null) {
+                tenancyIds.add(request.tenancyId);
+            }
+        }
+        if (tenancyIds.isEmpty()) {
+            return null;
+        }
+
+        Map<Id, Tenancy__c> tenancyById = new Map<Id, Tenancy__c>([
+            SELECT Id, Property__c, Property__r.Landlord__c, Tenant__c
+            FROM Tenancy__c
+            WHERE Id IN :tenancyIds
+            AND Property__c != null
+            AND Tenant__c != null
+        ]);
+        if (tenancyById.isEmpty()) {
+            return null;
+        } else {
+            return tenancyById;
+        }
+    }
+
+
+    // share tenancy with landlord user
+    // This method would contain the logic to share tenancy records with the landlord user
+    public static void shareTenancyWithLandlord(List<SharingRequest> requests) {
+        Map<Id, Tenancy__c> tenancyById = getTenancies(requests);
+        if (null == tenancyById || tenancyById.isEmpty()) {
+            return;
+        }
+
+
+        Set<Id> tenancyIds = new Set<Id>();
+        for (SharingRequest request : requests) {
+            if (request != null && request.tenancyId != null) {
+                tenancyIds.add(request.tenancyId);
+            }
+        }
+
 }

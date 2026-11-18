@@ -89,6 +89,7 @@ export default class RentitLandlordTenancy extends NavigationMixin(LightningElem
             getDiscounts({ tenancyId: this.tenancyId })
         ])
             .then(([t, c, inv, pay, disc]) => {
+                console.log(JSON.stringify({ t, c, inv, pay, disc }));
                 this.tenancy = t;
                 this.contract = c;
                 this.invoices = inv;
@@ -118,7 +119,7 @@ export default class RentitLandlordTenancy extends NavigationMixin(LightningElem
     get tenancyStatus() { return this.tenancy?.Status__c || ''; }
     get tenantName()    { return this.tenancy?.Tenant__r?.Name || '—'; }
     get tenantEmail()   { return this.tenancy?.Tenant__r?.Email || '—'; }
-    get tenantPhone()   { return this.tenancy?.Tenant__r?.Phone || '—'; }
+    get tenantPhone()   { return this.tenancy?.Tenant__r?.MobilePhone || '—'; }
     get propertyName()  { return this.tenancy?.Property__r?.Name || '—'; }
     get roomName()      { return this.tenancy?.Room__r?.Name || '—'; }
     // Deposit of record lives on the Contract, not the Tenancy

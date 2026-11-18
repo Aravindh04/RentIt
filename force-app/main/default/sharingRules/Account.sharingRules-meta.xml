@@ -1,21 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
     <sharingCriteriaRules>
-        <accessLevel>Edit</accessLevel>
         <fullName>Account_Landlord_Accounts_Edit</fullName>
-        <label>Landlord Accounts - Edit</label>
+        <accessLevel>Edit</accessLevel>
         <accountSettings>
             <caseAccessLevel>Read</caseAccessLevel>
             <contactAccessLevel>Edit</contactAccessLevel>
             <opportunityAccessLevel>Read</opportunityAccessLevel>
         </accountSettings>
-        <criteriaItems>
-            <field>Is_Landlord_Account__c</field>
-            <operation>equals</operation>
-            <value>true</value>
-        </criteriaItems>
+        <label>Landlord Accounts - Edit</label>
         <sharedTo>
             <group>RentIt_Landlord_Partners</group>
         </sharedTo>
+        <criteriaItems>
+            <field>Is_Landlord_Account__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>false</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+    <sharingCriteriaRules>
+        <fullName>Share_Person_accounts_with_Landlord</fullName>
+        <accessLevel>Read</accessLevel>
+        <accountSettings>
+            <caseAccessLevel>None</caseAccessLevel>
+            <contactAccessLevel>Read</contactAccessLevel>
+            <opportunityAccessLevel>None</opportunityAccessLevel>
+        </accountSettings>
+        <label>Share Person accounts with Landlord</label>
+        <sharedTo>
+            <portalRole>araPartnerPersonAccount</portalRole>
+        </sharedTo>
+        <criteriaItems>
+            <field>IsPersonAccount</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
     </sharingCriteriaRules>
 </SharingRules>

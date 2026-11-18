@@ -146,6 +146,7 @@ public class InvoiceBatch implements Database.Batchable<SObject> {
             SELECT Id, Status__c, Due_Date__c
             FROM Invoice__c
             WHERE Status__c NOT IN ('Paid', 'Void')
+            AND Tenancy__r.Status__c = 'Active'
             AND Due_Date__c != null
         ]) {
             if (inv.Due_Date__c < today) {

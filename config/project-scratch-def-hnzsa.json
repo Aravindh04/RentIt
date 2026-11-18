@@ -1,0 +1,33 @@
+{
+  "orgName": "Special Authority",
+  "edition": "Enterprise",
+  "features": [
+    "Communities",
+    "ExperienceBundle",
+    "PersonAccounts",
+    "Einstein1AIPlatform"
+  ],
+  "settings": {
+    "customAddressFieldSettings": {
+      "enableCustomAddressField": true
+    },
+    "lightningExperienceSettings": {
+      "enableS1DesktopEnabled": true
+    },
+    "mobileSettings": {
+      "enableS1EncryptedStoragePref2": false
+    },
+    "communitiesSettings": {
+      "enableNetworksEnabled": true
+    },
+    "orgPreferenceSettings": {
+      "s1EncryptedStoragePref2": false
+    },
+    "agentPlatformSettings": {
+      "enableAgentPlatform": true
+    },
+    "einsteinGptSettings": {
+      "enableEinsteinGptPlatform": true
+    }
+  }
+}

@@ -82,7 +82,8 @@ public without sharing class RentItLandlordController {
                    SUM(Total_Received__c) received,
                    SUM(Total_Unpaid__c)  unpaid
             FROM   Tenancy__c
-            WHERE  Property__r.Landlord__c = :acc
+            WHERE  status__c = 'Active' 
+            AND Property__r.Landlord__c = :acc
         ];
         if (!fin.isEmpty()) {
             r.put('totalArrears',  fin[0].get('arrears'));
@@ -106,6 +107,8 @@ public without sharing class RentItLandlordController {
             FROM   Payment__c
             WHERE  Tenancy__r.Property__r.Landlord__c = :acc
               AND  Status__c = 'Received'
+              AND  Payment_Type__c != 'Credit Applied'
+              AND  Tenancy__r.Status__c = 'Active'
             GROUP BY Tenancy__r.Property__c, Tenancy__r.Property__r.Name
             ORDER BY SUM(Amount__c) DESC
         ]) {
@@ -147,7 +150,7 @@ public without sharing class RentItLandlordController {
                 SELECT Id, Name, Status__c,
                        Property__c, Property__r.Name,
                        Room__c, Room__r.Name,
-                       Tenant__c, Tenant__r.Name, Tenant__r.Email, Tenant__r.Phone,
+                       Tenant__c, Tenant__r.Name, Tenant__r.Email, Tenant__r.MobilePhone,
                        Total_Arrears__c, Total_Received__c, Total_Unpaid__c,
                        Available_Credits__c
                 FROM   Tenancy__c
@@ -159,7 +162,7 @@ public without sharing class RentItLandlordController {
             SELECT Id, Name, Status__c,
                    Property__c, Property__r.Name,
                    Room__c, Room__r.Name,
-                   Tenant__c, Tenant__r.Name, Tenant__r.Email, Tenant__r.Phone,
+                   Tenant__c, Tenant__r.Name, Tenant__r.Email, Tenant__r.MobilePhone,
                    Total_Arrears__c, Total_Received__c, Total_Unpaid__c,
                    Available_Credits__c
             FROM   Tenancy__c
@@ -175,7 +178,7 @@ public without sharing class RentItLandlordController {
             SELECT Id, Name, Status__c, Rent_a_room__c,
                    Property__c, Property__r.Name,
                    Room__c, Room__r.Name, Room__r.Room_Type__c, Room__r.Facilities__c,
-                   Tenant__c, Tenant__r.Name, Tenant__r.Email, Tenant__r.Phone,
+                   Tenant__c, Tenant__r.Name, Tenant__r.Email, Tenant__r.MobilePhone,
                    Total_Arrears__c, Total_Received__c, Total_Unpaid__c,
                    Total_Credits__c, Available_Credits__c
             FROM   Tenancy__c

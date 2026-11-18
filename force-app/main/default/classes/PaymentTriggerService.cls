@@ -20,6 +20,7 @@ public with sharing class PaymentTriggerService {
 
     public static void afterUpdate(List<Payment__c> newPayments, Map<Id, Payment__c> oldMap) {
         recalculateInvoiceTotals(newPayments, oldMap == null ? null : oldMap.values());
+        recalculateInvoicesAfterPaymentReceived(newPayments, oldMap);
     }
 
     public static void afterDelete(List<Payment__c> oldPayments) {
@@ -55,6 +56,30 @@ public with sharing class PaymentTriggerService {
         }
     }
 
+    private static void recalculateInvoicesAfterPaymentReceived(List<Payment__c> payments, Map<Id, Payment__c> oldPaymentsMap) {
+        Set<Id> tenancies = new Set<Id>();
+        for( Payment__c payment : payments ) {
+            Payment__c oldPayment = oldPaymentsMap != null ? oldPaymentsMap.get(payment.Id) : null;
+            if( oldPayment.Status__c != payment.Status__c && payment.Status__c == 'Received' ) {
+                tenancies.add(payment.Tenancy__c);
+            }
+        }
+        if (!tenancies.isEmpty()) {
+            List<Invoice__c> invoicesToUpdate = InvoiceTriggerSelector.selectInvoicesWithOverdueUnpaidPayments(tenancies);
+            if( !invoicesToUpdate.isEmpty()) {
+                updateInvoicesAsync(JSON.serialize(invoicesToUpdate));
+            }
+        }
+    }
+
+    @future
+    public static void updateInvoicesAsync(String invoicesJSON) {
+        List<Invoice__c> invoicesToUpdate = String.isNotBlank(invoicesJSON) ? (List<Invoice__c>)JSON.deserialize(invoicesJSON, List<Invoice__c>.class) :  null;
+        if( invoicesToUpdate != null && !invoicesToUpdate.isEmpty() ) {
+            update invoicesToUpdate;
+        }
+    }
+
     private static void recalculateInvoiceTotals(List<Payment__c> payments, List<Payment__c> oldPayments) {
         Set<Id> invoiceIds = new Set<Id>();
         collectInvoiceIds(payments, invoiceIds);
@@ -87,17 +112,6 @@ public with sharing class PaymentTriggerService {
         }
 
         update invoicesToUpdate;
-    }
-
-    private static void notifyUsers(List<Payment__c> payments) {
-        Set<Id> recevivedPaymentIds = PaymentTriggerSelector.selectReceivedPaymentIds(payments);
-        User[] relatedUsers = PaymentTriggerSelector.selectUsersByPayments(payments);
-        if (relatedUsers.isEmpty()) {
-            return; 
-        }
-
-        NotificationService.notifyUsers(
-
     }
 
     private static void collectInvoiceIds(List<Payment__c> payments, Set<Id> invoiceIds) {
